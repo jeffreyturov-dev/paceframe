@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PaceFrame is a consent-first adaptive reader whose pace responds to a real SmartSpectra breathing signal.">
+  <title>PaceFrame — read at your own signal</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="PaceFrame home"><span class="brand-mark" aria-hidden="true">P/</span><span>paceframe</span></a>
+    <span class="local-pill"><span class="dot"></span> local-first · no account</span>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="headline">
+      <p class="kicker">A HUMAN-SIGNAL READING EXPERIMENT</p>
+      <h1 id="headline">Your text.<br><em>Your tempo.</em></h1>
+      <p class="lede">A focused one-word reader whose pace can gently respond to your live breathing. Nothing to install in your browser. No score, diagnosis, or attention judgment.</p>
+    </section>
+
+    <section class="reader-card" aria-label="Adaptive reader">
+      <div class="reader-topline">
+        <span id="mode-label">MANUAL READER</span>
+        <span id="word-count">0 / 0 WORDS</span>
+      </div>
+      <div class="word-stage" aria-live="polite" aria-atomic="true">
+        <span class="focus-line top" aria-hidden="true"></span>
+        <div id="current-word">Ready?</div>
+        <span class="focus-line bottom" aria-hidden="true"></span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progress"></span></div>
+      <div class="reader-controls">
+        <button id="play" class="primary">Start reading</button>
+        <button id="restart" class="icon-button" aria-label="Restart passage">↺</button>
+        <label class="pace-control" for="manual-wpm">Base pace <input id="manual-wpm" type="range" min="80" max="300" step="5" value="180"><output id="manual-output">180 WPM</output></label>
+      </div>
+      <details class="passage-editor">
+        <summary>Edit reading passage</summary>
+        <label for="passage">Your text stays in this tab and is never sent to the server.</label>
+        <textarea id="passage" rows="5">Reading can be a conversation between attention and time. A steady rhythm gives each idea enough room to arrive. PaceFrame explores a simple question: what if a reader could gently respond to a live human signal without grading the person behind it? The first breathing-rate estimate becomes a personal baseline. A higher reading slows the words a little. A lower reading allows a little more speed. You remain in control, and manual pacing is always available. This is a reflective accessibility experiment, not a health assessment.</textarea>
+      </details>
+    </section>
+
+    <aside class="signal-panel" aria-label="Live signal controls">
+      <div class="panel-heading"><span>LIVE SIGNAL</span><span id="signal-light" class="signal-light" aria-hidden="true"></span></div>
+      <div class="breathing-value"><strong id="breathing">—</strong><span>br/min</span></div>
+      <p id="signal-status" class="signal-status">Signal off · manual pace active</p>
+      <div class="signal-grid">
+        <div><span>BASELINE</span><strong id="baseline">—</strong></div>
+        <div><span>ADAPTED PACE</span><strong id="adapted-wpm">180</strong></div>
+        <div><span>CONFIDENCE</span><strong id="confidence">—</strong></div>
+        <div><span>PACKETS</span><strong id="packets">0</strong></div>
+      </div>
+      <label class="adaptive-toggle"><input id="adaptive" type="checkbox" checked><span>Let live breathing adjust pace</span></label>
+      <p id="pace-explanation" class="pace-explanation">Enable a signal to create a baseline. Until then, only your base pace is used.</p>
+
+      <div class="consent-box">
+        <h2>Camera choice & consent</h2>
+        <p>Nothing starts until you opt in and choose a source. Live video is converted to RGBA frames on your device and sent only to your local Node server for SmartSpectra processing. No microphone, account, database, analytics, or raw-video upload.</p>
+        <label class="consent-check"><input id="consent" type="checkbox"><span>I understand and explicitly consent to process my camera signal. I can stop and erase at any time.</span></label>
+        <div class="source-buttons">
+          <button id="start-camera" disabled>Use my camera</button>
+          <button id="start-demo" disabled>Replay camera clip</button>
+        </div>
+        <button id="stop" class="stop-button" disabled>End signal & erase</button>
+      </div>
+      <p class="fine-print">The replay is a prerecorded Pexels camera clip, not a live measurement of you. Breathing estimates need usable video and time. Stale or missing values return to manual pace; PaceFrame never invents a signal.</p>
+    </aside>
+
+    <section class="how-it-works" aria-label="How adaptive pacing works">
+      <article><span>01</span><h2>Choose</h2><p>Read manually, connect your camera, or run the clearly labelled prerecorded replay.</p></article>
+      <article><span>02</span><h2>Baseline</h2><p>The first breathing estimate with at least 20% SDK confidence becomes the baseline—not a population average or health score.</p></article>
+      <article><span>03</span><h2>Respond</h2><p>Bounded breathing deltas adjust word timing from 72% to 115% of your chosen base pace.</p></article>
+    </section>
+  </main>
+
+  <video id="source-video" muted playsinline aria-label="Replay source preview"></video>
+  <canvas id="frame-canvas" width="640" height="360" hidden></canvas>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <footer>PACE/FRAME · general wellness & accessibility experiment · not for diagnosis or treatment</footer>
+  <script src="/app.js"></script>
+</body>
+</html>

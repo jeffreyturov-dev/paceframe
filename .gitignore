@@ -1,0 +1,11 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.local/
+*.log
+measurement.json
+test-artifacts/
+playwright-report/
+test-results/
+.DS_Store
